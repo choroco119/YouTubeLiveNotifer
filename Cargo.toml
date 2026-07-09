@@ -1,0 +1,22 @@
+[package]
+name = "youtube_live_notifier"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.27.2", features = ["default"] }
+egui = "0.27.2"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json"] }
+reqwest-oauth1 = { version = "0.3.0", features = ["json"] }
+oauth1-request = "0.3.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+jiff = { version = "0.2", features = ["serde"] }
+env_logger = "0.11"
+log = "0.4"
+image = "0.24"
+
+[build-dependencies]
+winres = "0.1"
