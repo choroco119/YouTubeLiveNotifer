@@ -84,3 +84,42 @@ API設定タブ内のテキスト入力欄の横幅を画面幅いっぱいに�
 ### 変更の理由
 - ルートディレクトリをソースコードや主要な開発ドキュメントのみに整理し、実行環境と開発ソース環境を明確に分離するため。
 - 類似する補助ツールプロジェクト（`youtube_live_chat_viewer`）と構造の統一性を図るため。
+
+## 2026-07-09 (Gitリポジトリ初期化＆GitHub自動リリースワークフローの構築)
+
+### 概要
+GitHubでのソースコード管理を開始するため、ローカルGitリポジトリの初期化、個人情報流出防止設定、`.gitignore` による機密情報の除外を行い、さらにタグプッシュで自動コンパイル・リリースを行う GitHub Actions (CI/CD) の自動化ワークフローを構築しました。
+
+### 変更前の状態 (Before)
+- Gitによるバージョン管理がされていなかった（リポジトリ未初期化）。
+- 配布用のバイナリや、APIキーが含まれる機密ファイルが誤ってコミットされる危険性のある状態だった。
+- ユーザーに配布する際、ローカル環境でビルドして手動でアップロードする必要があった。
+
+### 変更後の状態 (After)
+- Gitバージョン管理の開始：
+  - プロジェクト直下で `git init` を実行。
+  - ローカルのGit設定でユーザー名およびメールアドレスを `choroco119` と `choroco119@users.noreply.github.com` に固定設定しました。
+  - [NEW] [.gitignore](file:///c:/Users/kohei/.gemini/antigravity/scratch/youtube_live_notifier/.gitignore): 機密設定ファイル `dist/settings.json`, `dist/last_state.json` や、コンパイル成果物 `target/`, `dist/youtube_x_notifier.exe` を管理対象外に指定しました。
+  - 初回のクリーンコミットを実行しました。
+- 自動リリース（CD）の実装：
+  - [NEW] [release.yml](file:///c:/Users/kohei/.gemini/antigravity/scratch/youtube_live_notifier/.github/workflows/release.yml): `v*` 形式のタグがGitHubにプッシュされた際、GitHubのWindowsランナー上で自動でリリースビルドを行い、成果物の `youtube_x_notifier.exe` を GitHub Releases にアセットとして添付・自動公開するワークフローを定義しました。
+
+### 変更の理由
+- GitHubでの円滑かつ安全なソース管理を開始し、個人情報やAPIキーの流出事故を未然に防ぐため。
+- 他ユーザーへの実行ファイルの配布プロセスを完全に自動化し、リリース作業の手間を削減するため。
+
+## 2026-07-09 (YouTube URL形式をyoutu.be短縮URLへ変更)
+
+### 概要
+Xポスト時の見栄えの向上と文字数節約のため、アプリが自動生成・利用するYouTubeリンクのフォーマットを `https://youtu.be/{video_id}` の短縮形式に統一しました。
+
+### 変更前の状態 (Before)
+- 配信検知時、リマインド時、およびテンプレートプレビュー等で生成されるURLが、冗長な `https://www.youtube.com/watch?v={video_id}` の形式だった。
+
+### 変更後の状態 (After)
+- `src/app.rs` 内で、URLの生成部分およびプレビュー用のダミーURLの定義を `https://youtu.be/{video_id}` に変更しました。
+- アプリ内のダッシュボードに表示される「動画URL」のクリック可能なハイパーリンクも `https://youtu.be/{video_id}` 形式に更新しました。
+
+### 変更の理由
+- X上のポストにおいて、`www.` 付きの長いURLよりも `youtu.be/` の方が視覚的に非常にすっきりして見栄えが良いため。
+- ツイートの残り文字数を節約し、より多くのメッセージを入力できるようにするため。

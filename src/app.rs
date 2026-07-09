@@ -286,7 +286,7 @@ async fn run_monitor_loop(
                         state.phase = MonitorPhase::Streaming;
                         
                         // Xに開始ポスト
-                        let url = format!("https://www.youtube.com/watch?v={}", info.video_id);
+                        let url = format!("https://youtu.be/{}", info.video_id);
                         let tweet_text = settings.msg_start
                             .replace("{title}", &info.title)
                             .replace("{url}", &url);
@@ -324,7 +324,7 @@ async fn run_monitor_loop(
                 if now_unix - last_remind >= remind_interval_secs as f64 {
                     let video_id = state.video_id.clone().unwrap_or_default();
                     let title = state.title.clone().unwrap_or_default();
-                    let url = format!("https://www.youtube.com/watch?v={}", video_id);
+                    let url = format!("https://youtu.be/{}", video_id);
                     
                     let start_t = state.start_time.unwrap_or(now_unix);
                     let total_elapsed = (now_unix - start_t) as u64;
@@ -496,7 +496,7 @@ impl eframe::App for NotifierApp {
                     if let Some(vid) = &self.state.video_id {
                         ui.horizontal(|ui| {
                             ui.label("動画URL:");
-                            ui.hyperlink(format!("https://www.youtube.com/watch?v={}", vid));
+                             ui.hyperlink(format!("https://youtu.be/{}", vid));
                         });
                     }
                 }
@@ -644,7 +644,7 @@ impl eframe::App for NotifierApp {
                             }
 
                             let dummy_title = "【テスト配信】choroco119のゲーム実況！";
-                            let dummy_url = "https://www.youtube.com/watch?v=zSUuyzfkKgM";
+                            let dummy_url = "https://youtu.be/zSUuyzfkKgM";
                             let dummy_elapsed = "1時間30分";
 
                             let preview_start = self.settings.msg_start
